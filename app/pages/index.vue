@@ -138,9 +138,12 @@
       <section class="wrapper-cards flex flex-col gap-4 my-8">
         <div v-reveal class="p-4">
           <article class="container flex flex-col md:flex-row gap-10">
-            <div
+            <a
               class="project-cover relative self-center md:self-start"
-              @click="climatizaSocialOpen = !climatizaSocialOpen"
+              href="https://www.climatizaumuarama.com.br"
+              target="_blank"
+              rel="noopener"
+              :aria-label="$t('projects.climatiza.visit')"
             >
               <NuxtImg
                 format="webp"
@@ -150,24 +153,11 @@
                 src="images/climatiza-home.png"
                 :alt="$t('projects.climatiza.alt')"
               />
-
-              <div
-                class="cover-overlay absolute inset-0 flex items-center justify-center gap-6 bg-black/70"
-                :class="{ open: climatizaSocialOpen }"
-              >
-                <a
-                  v-for="social in climatizaSocials"
-                  :key="social.label"
-                  :href="social.href"
-                  :aria-label="social.label"
-                  target="_blank"
-                  rel="noopener"
-                  @click.stop
-                >
-                  <TechIcon :name="social.icon" :label="social.label" size="36" color="white" />
-                </a>
-              </div>
-            </div>
+              <span class="cover-overlay absolute inset-0 flex items-center justify-center gap-2 bg-black/70">
+                <Icon name="mdi:open-in-new" size="24" />
+                {{ $t("projects.climatiza.visit") }}
+              </span>
+            </a>
             <div class="flex flex-col">
               <h3 class="text-3xl sm:text-4xl font-semibold">Climatiza</h3>
               <p class="text-[var(--muted)] font-light">
@@ -466,25 +456,6 @@ import { profile } from "~/data/profile";
 const { t, locale } = useI18n();
 const { scrollTo } = useScrollTo();
 
-const climatizaSocialOpen = ref(false);
-const climatizaSocials = [
-  {
-    label: "Instagram",
-    icon: "simple-icons:instagram",
-    href: "https://www.instagram.com/climatizaperola/",
-  },
-  {
-    label: "Facebook",
-    icon: "simple-icons:facebook",
-    href: "https://www.facebook.com/climatizaperola",
-  },
-  {
-    label: "WhatsApp",
-    icon: "simple-icons:whatsapp",
-    href: "https://api.whatsapp.com/send/?phone=44991773128&text=Ol%C3%A1%21+Vim+pelo+site+da+Climatiza+e+gostaria+de+tirar+d%C3%BAvidas.&type=phone_number&app_absent=0",
-  },
-];
-
 const climatizaStack = [
   { label: "Nuxt", icon: "simple-icons:nuxtdotjs" },
   { label: "Vue", icon: "simple-icons:vuedotjs" },
@@ -583,25 +554,21 @@ useSeo();
 </script>
 
 <style scoped>
-/* Redes sociais sobre a imagem do projeto. No celular o toque também
-   ativa :hover, então o hover só vale para mouse: o primeiro toque abre
-   (classe .open) e só depois os links ficam clicáveis. */
+/* Aviso de link sobre a imagem do projeto: aparece no mouse e no teclado;
+   no toque, tocar na imagem já abre o site */
 .cover-overlay {
+  color: var(--white);
   opacity: 0;
-  pointer-events: none;
   transition: opacity 0.3s ease;
 }
 
-.cover-overlay.open,
-.project-cover:has(:focus-visible) .cover-overlay {
+.project-cover:focus-visible .cover-overlay {
   opacity: 1;
-  pointer-events: auto;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .project-cover:hover .cover-overlay {
     opacity: 1;
-    pointer-events: auto;
   }
 }
 

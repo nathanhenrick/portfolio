@@ -78,6 +78,7 @@
     "title": "Projetos",
     "cta": "Ver mais no GitHub",
     "climatiza": {
+      "visit": "Acessar o site",
       "alt": "Página inicial do site da Climatiza",
       "description_part1": "Site institucional e sistema de gestão para a",
       "description_part2": ", empresa de climatização e refrigeração de Umuarama. Desenvolvi o projeto de ponta a ponta: front-end em Nuxt e API em Laravel, com painel administrativo que controla todo o conteúdo do site e a operação da empresa.",

@@ -78,6 +78,7 @@
     "title": "Projects",
     "cta": "See more on GitHub",
     "climatiza": {
+      "visit": "Visit the website",
       "alt": "Climatiza website home page",
       "description_part1": "Institutional website and management system for",
       "description_part2": ", an air conditioning and refrigeration company in Umuarama, Brazil. I built the project end to end: Nuxt front-end and Laravel API, with an admin panel that manages all of the site's content and the company's operations.",
