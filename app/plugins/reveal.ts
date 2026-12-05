@@ -13,6 +13,12 @@ export default defineNuxtPlugin((nuxtApp) => {
     observer ??= new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
+          // Saindo pelo topo, esconde sem deslocar: os 32px traziam o elemento
+          // de volta para a tela e ele ficava piscando
+          if (!entry.isIntersecting) {
+            entry.target.classList.toggle("from-top", entry.boundingClientRect.top < 0);
+          }
+
           if (entry.isIntersecting && entry.intersectionRatio >= SHOW_RATIO) {
             entry.target.classList.add("is-visible");
           } else if (!entry.isIntersecting) {

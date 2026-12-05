@@ -124,6 +124,10 @@ body {
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.reveal.from-top:not(.is-visible) {
+  transform: none;
+}
+
 .reveal.is-visible {
   opacity: 1;
   transform: none;
