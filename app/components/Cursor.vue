@@ -19,7 +19,24 @@ const onMouseOver = (e) => {
   if (e.target.closest?.(INTERACTIVE)) setState("link");
 };
 
+// A bolinha só aparece com o mouse dentro da página: sem isso ela ficava
+// parada na borda (ou no canto, antes do primeiro movimento).
+let visible = false;
+let snap = false;
+
+const onMouseMove = () => {
+  if (visible) return;
+  visible = true;
+  snap = true;
+  cursor.value.classList.add("visible");
+};
+
 const onMouseOut = (e) => {
+  // Sem destino, o mouse saiu da janela
+  if (!e.relatedTarget) {
+    visible = false;
+    cursor.value.classList.remove("visible");
+  }
   const from = e.target.closest?.(INTERACTIVE);
   if (from && !from.contains(e.relatedTarget)) setState("default");
 };
@@ -47,6 +64,7 @@ onMounted(() => {
   // Em telas de toque o cursor fica escondido: não roda a animação
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
+  document.addEventListener("mousemove", onMouseMove);
   document.addEventListener("mouseover", onMouseOver);
   document.addEventListener("mouseout", onMouseOut);
 
@@ -54,6 +72,13 @@ onMounted(() => {
   let prev = { x: 0, y: 0 };
 
   const loop = () => {
+    // Ao voltar para a página, reaparece sob o mouse em vez de vir deslizando
+    if (snap) {
+      pos = { ...mouse.value };
+      prev = { ...mouse.value };
+      snap = false;
+    }
+
     pos.x += (mouse.value.x - pos.x) * 0.15;
     pos.y += (mouse.value.y - pos.y) * 0.15;
 
@@ -84,6 +109,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  document.removeEventListener("mousemove", onMouseMove);
   document.removeEventListener("mouseover", onMouseOver);
   document.removeEventListener("mouseout", onMouseOut);
   cancelAnimationFrame(frame);
@@ -132,5 +158,11 @@ onBeforeUnmount(() => {
   z-index: 9999;
 
   mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.cursor.visible {
+  opacity: 1;
 }
 </style>
