@@ -196,6 +196,43 @@
           </article>
         </div>
 
+        <div v-reveal class="p-4">
+          <article class="container flex flex-col md:flex-row gap-10">
+            <div class="project-cover self-center md:self-start">
+              <NuxtImg
+                format="webp"
+                width="320"
+                height="200"
+                densities="x1 x2"
+                src="images/climatizacota-capa.jpg"
+                :alt="$t('projects.cota.alt')"
+              />
+            </div>
+            <div class="flex flex-col">
+              <h3 class="text-3xl sm:text-4xl font-semibold">ClimatizaCota</h3>
+              <p class="flex flex-wrap gap-2 my-2">
+                <span class="status">{{ $t("projects.cota.status") }}</span>
+                <span class="status">{{ $t("projects.cota.soon") }}</span>
+              </p>
+              <p class="text-[var(--muted)] font-light">
+                {{ $t("projects.cota.description") }}
+              </p>
+              <ul class="list">
+                <li>{{ $t("projects.cota.item1") }}</li>
+                <li>{{ $t("projects.cota.item2") }}</li>
+                <li>{{ $t("projects.cota.item3") }}</li>
+                <li>{{ $t("projects.cota.item4") }}</li>
+              </ul>
+              <ul class="flex flex-wrap gap-2 mt-5" :aria-label="$t('projects.tech')">
+                <li v-for="tech in cotaStack" :key="tech.label" class="tag">
+                  <Icon :name="tech.icon" size="16" />
+                  {{ tech.label }}
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
         <!-- A capa abre o vídeo de apresentação num modal -->
         <div v-reveal class="p-4">
           <article class="container flex flex-col md:flex-row gap-10">
@@ -459,6 +496,16 @@ const climatizaStack = [
   { label: "Playwright", icon: "simple-icons:playwright" },
 ];
 
+const cotaStack = [
+  { label: "React Native", icon: "simple-icons:react" },
+  { label: "Expo", icon: "simple-icons:expo" },
+  { label: "TypeScript", icon: "simple-icons:typescript" },
+  { label: "React Query", icon: "simple-icons:reactquery" },
+  { label: "Laravel", icon: "simple-icons:laravel" },
+  { label: "PHP", icon: "simple-icons:php" },
+  { label: "Jest", icon: "simple-icons:jest" },
+];
+
 const pizzaStack = [
   { label: "Nuxt", icon: "simple-icons:nuxtdotjs" },
   { label: "Vue", icon: "simple-icons:vuedotjs" },
@@ -694,6 +741,13 @@ useSeo();
   height: 12px;
   background: var(--primary);
   box-shadow: 0 0 0 4px var(--bg);
+}
+
+.status {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.85rem;
+  background: var(--primary);
+  color: var(--white);
 }
 
 .tag {

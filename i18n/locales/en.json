@@ -87,6 +87,16 @@
       "item4": "Automated tests with PHPUnit and Playwright"
     },
     "tech": "Technologies used",
+    "cota": {
+      "alt": "ClimatizaCota app screens",
+      "status": "In testing",
+      "soon": "Coming soon to the app stores",
+      "description": "App that helps air conditioning technicians and HVAC companies run their work without paper. React Native app with Expo and a Laravel API.",
+      "item1": "Quotes and service orders with discounts, payment methods and a PDF for the customer",
+      "item2": "Customers, schedule with reminders, finances and price list",
+      "item3": "Technical reports with photos and videos, PMOC maintenance plans and warranties",
+      "item4": "Field calculators, and records are sent when the connection comes back"
+    },
     "pizza": {
       "title": "Lancelot Pizzas",
       "description": "Web app for pizzerias where customers build their pizza exactly how they want it and send the finished order through WhatsApp, no sign-up needed.",

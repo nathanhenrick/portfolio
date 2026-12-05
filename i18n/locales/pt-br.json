@@ -87,6 +87,16 @@
       "item4": "Testes automatizados com PHPUnit e Playwright"
     },
     "tech": "Tecnologias usadas",
+    "cota": {
+      "alt": "Telas do aplicativo ClimatizaCota",
+      "status": "Em fase de testes",
+      "soon": "Em breve nas lojas",
+      "description": "Aplicativo para técnicos de ar-condicionado e empresas de climatização organizarem o trabalho sem papel. App em React Native com Expo e API em Laravel.",
+      "item1": "Orçamentos e ordens de serviço com desconto, formas de pagamento e PDF para o cliente",
+      "item2": "Clientes, agenda com lembretes, financeiro e tabela de preços",
+      "item3": "Laudos com fotos e vídeos, PMOC e garantias",
+      "item4": "Calculadoras de campo e envio dos cadastros quando a conexão volta"
+    },
     "pizza": {
       "title": "Lancelot Pizzas",
       "description": "Aplicativo web para pizzarias em que o cliente monta a pizza do jeito que quiser e envia o pedido pronto pelo WhatsApp, sem precisar de cadastro.",
